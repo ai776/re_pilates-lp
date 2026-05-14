@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>pilates Studio | マシンピラティススタジオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-1:#fff4f8;
+    --pink-2:#ffe1ec;
+    --pink-3:#ffb6cf;
+    --pink-4:#ff7fab;
+    --pink-5:#ee5a93;
+    --purple-1:#f1ecff;
+    --purple-2:#cdbcff;
+    --mint-1:#e6f5f1;
+    --mint-2:#9bd9c8;
+    --mint-3:#3fa68a;
+    --ink:#2b2330;
+    --ink-2:#5a4f5e;
+    --ink-3:#8a818f;
+    --line:#efe7ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.7;font-weight:400}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ----- HEADER ----- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(239,231,238,.7);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;max-width:1280px;margin:0 auto}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo-main{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;letter-spacing:.02em;color:#2b2330;display:flex;align-items:baseline;gap:6px}
+  .logo-main em{font-family:"Dancing Script",cursive;font-style:normal;font-weight:600;font-size:22px;color:var(--pink-5);transform:translateY(-4px)}
+  .logo-sub{font-size:9px;letter-spacing:.28em;color:var(--ink-3);margin-top:4px;font-weight:400}
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500}
+  .nav-links a:hover{color:var(--pink-5)}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-size:13px;font-weight:600;transition:transform .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-line{background:#fff;border:1.5px solid var(--mint-3);color:var(--mint-3)}
+  .btn-line .line-icon{width:18px;height:18px;border-radius:5px;background:var(--mint-3);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;letter-spacing:.05em}
+  .btn-trial{background:linear-gradient(135deg,#ff8db5,#ee5a93);color:#fff;box-shadow:0 6px 18px -8px rgba(238,90,147,.6)}
+  .btn-web{background:#fff;border:1.5px solid var(--pink-4);color:var(--pink-5)}
+
+  /* ----- HERO ----- */
+  .hero{position:relative;overflow:hidden;padding:40px 0 80px}
+  .hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hero-bg .blob-l{position:absolute;left:-120px;top:80px;width:480px;opacity:.6}
+  .hero-bg .blob-r{position:absolute;right:-100px;top:-60px;width:380px;opacity:.55}
+  .hero-bg .dots{position:absolute;left:60px;bottom:120px;width:140px;opacity:.5}
+
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start;max-width:1180px;margin:0 auto;padding:0 32px}
+  .hero-left{padding-top:40px;position:relative}
+  .scroll-tag{position:absolute;left:-8px;bottom:-40px;display:flex;align-items:center;gap:14px;color:var(--ink-3);font-size:10px;letter-spacing:.3em;writing-mode:vertical-rl}
+  .scroll-tag::after{content:"";display:block;width:1px;height:60px;background:linear-gradient(to bottom,var(--ink-3),transparent)}
+
+  .hero h1{
+    font-size:54px;line-height:1.25;letter-spacing:.02em;font-weight:600;
+    margin-bottom:24px;color:var(--ink);
+  }
+  .hero h1 .accent{
+    background:linear-gradient(120deg,#ff8db5 0%,#c596ff 50%,#9bd9c8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:14px;color:var(--ink-2);line-height:1.9;margin-bottom:36px;max-width:380px}
+  .price-badge{position:relative;width:180px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;
+    background:radial-gradient(circle at 50% 45%,#fff 0%,#fff 55%,#ffe1ec 70%,#e8d8ff 100%);
+    box-shadow:0 0 0 1.5px rgba(238,90,147,.25),0 20px 50px -25px rgba(196,150,255,.6);
+    margin-top:20px;
+  }
+  .price-badge::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(238,90,147,.25)}
+  .price-badge .pb-label{font-size:13px;color:var(--ink);font-weight:500;margin-bottom:6px;letter-spacing:.05em}
+  .price-badge .pb-price{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:500;color:var(--pink-5);line-height:1;letter-spacing:.01em}
+  .price-badge .pb-price small{font-family:"Cormorant Garamond",serif;font-size:24px;margin-right:2px}
+  .price-badge .pb-tax{font-size:10px;color:var(--ink-3);margin-top:6px;letter-spacing:.1em}
+
+  .hero-right{position:relative}
+  .hero-photo-main{
+    position:relative;
+    border-radius:280px 280px 28px 28px / 200px 200px 28px 28px;
+    overflow:hidden;
+    aspect-ratio:5/4.5;
+    box-shadow:0 30px 70px -40px rgba(155,90,180,.35);
+  }
+  .hero-photo-main img{width:100%;height:100%;object-fit:cover}
+  .hero-photo-main .photo-tag{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+    padding:8px 18px;border-radius:999px;font-size:11px;font-weight:500;color:var(--ink-2);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 6px 20px -10px rgba(0,0,0,.15);
+  }
+  .ba-cards{
+    position:absolute;right:-12px;bottom:-30px;display:flex;gap:8px;align-items:center;
+    background:rgba(255,255,255,.6);backdrop-filter:blur(6px);
+    padding:10px;border-radius:18px;
+    box-shadow:0 16px 36px -22px rgba(0,0,0,.2);
+  }
+  .ba-cards .ba-img{width:108px;border-radius:14px;overflow:hidden}
+  .ba-cards .ba-img img{width:100%;height:130px;object-fit:cover}
+  .ba-cards .ba-arrow{font-size:18px;color:var(--ink-3);font-weight:300}
+  .ba-tag{position:absolute;left:8px;bottom:8px;font-size:9px;font-weight:700;letter-spacing:.15em;background:#fff;padding:3px 8px;border-radius:999px;color:var(--ink-2)}
+  .ba-tag.after{background:linear-gradient(135deg,#ff8db5,#ee5a93);color:#fff}
+
+  /* divider waves */
+  .wave-divider{
+    width:100%;height:60px;margin-top:60px;
+    background:url("assets/waves.png") center/contain no-repeat;
+    opacity:.35;
+  }
+
+  /* ----- SECTION TITLE ----- */
+  .sec{padding:80px 0;position:relative}
+  .sec-title{text-align:center;margin-bottom:50px;position:relative}
+  .sec-title .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:var(--pink-4);letter-spacing:.2em;display:block;margin-bottom:8px}
+  .sec-title h2{font-size:32px;letter-spacing:.04em;font-weight:600;line-height:1.5}
+  .sec-title h2 .pink{color:var(--pink-5)}
+  .sec-title h2 .script{font-family:"Dancing Script",cursive;color:var(--pink-4);font-weight:600;font-size:34px;font-style:italic;padding:0 4px}
+
+  /* ----- FEATURES ----- */
+  .features-sec{background:linear-gradient(180deg,#fff 0%,#fff8fb 50%,#f6f0ff 100%);padding:90px 0}
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1080px;margin:0 auto;padding:0 32px}
+  .feat{
+    background:#fff;border-radius:20px;padding:32px 22px 28px;text-align:center;
+    border:1px solid rgba(239,231,238,.9);
+    box-shadow:0 8px 30px -20px rgba(196,150,255,.4);
+    position:relative;overflow:hidden;
+  }
+  .feat::before{content:"";position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,182,207,.4),transparent);}
+  .feat-icon{width:90px;height:90px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .feat-icon img{max-width:100%;max-height:100%;object-fit:contain}
+  .feat h3{font-size:16px;font-weight:600;margin-bottom:10px;letter-spacing:.04em}
+  .feat p{font-size:12px;color:var(--ink-2);line-height:1.8}
+
+  /* ----- BEFORE/AFTER STORY ----- */
+  .stories-sec{background:#fff;position:relative;overflow:hidden}
+  .stories-sec .blob-bg{position:absolute;left:-80px;top:60px;width:300px;opacity:.4;pointer-events:none}
+  .stories-sec h2.left-title{font-size:30px;font-weight:600;letter-spacing:.04em;margin-bottom:14px;line-height:1.4}
+  .stories-sec h2.left-title em{font-family:"Dancing Script",cursive;font-style:italic;font-weight:600;color:var(--pink-4);font-size:32px}
+
+  .stories-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+  .story-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .story-card{background:#faf6fa;border-radius:18px;padding:18px;position:relative}
+  .story-card .ba-pair{display:flex;gap:8px;margin-bottom:14px}
+  .story-card .ba-pair .ph{flex:1;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#eee}
+  .story-card .ba-pair .ph img{width:100%;height:100%;object-fit:cover}
+  .story-card .age-pill{display:inline-block;font-size:10px;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--pink-3);color:var(--pink-5);margin-bottom:10px;font-weight:500}
+  .story-card p{font-size:13px;font-weight:500;line-height:1.6;color:var(--ink)}
+
+  /* voices panel */
+  .voices{background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line);box-shadow:0 10px 40px -25px rgba(196,150,255,.4)}
+  .voices h3{font-size:14px;font-weight:600;text-align:center;margin-bottom:18px;color:var(--ink);letter-spacing:.05em}
+  .voices h3::before,.voices h3::after{content:"";display:inline-block;width:24px;height:1px;background:var(--pink-3);vertical-align:middle;margin:0 10px}
+  .voice-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .voice-item:last-child{border-bottom:0}
+  .voice-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffe1ec,#e8d8ff);flex-shrink:0;overflow:hidden}
+  .voice-avatar img{width:100%;height:100%;object-fit:cover}
+  .voice-text{font-size:12px;line-height:1.6;color:var(--ink-2)}
+  .voice-text strong{font-size:13px;color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+  .voice-meta{font-size:10px;color:var(--ink-3);margin-top:4px}
+
+  /* ----- WHY US ----- */
+  .why-sec{background:linear-gradient(180deg,#fdf7fb 0%,#f6f0ff 100%);padding:90px 0}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1080px;margin:0 auto;padding:0 32px}
+  .why-card{position:relative;text-align:center}
+  .why-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--pink-4);position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#fff;border:1.5px solid var(--pink-3);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;font-weight:600}
+  .why-photo{width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#eee;border:6px solid #fff;box-shadow:0 12px 30px -18px rgba(196,150,255,.5);margin-top:12px}
+  .why-photo img{width:100%;height:100%;object-fit:cover}
+  .why-photo.illus{background:linear-gradient(135deg,#fdf7fb,#f1ecff);display:flex;align-items:center;justify-content:center;font-size:46px}
+  .why-card h4{font-size:15px;font-weight:600;margin-top:18px;margin-bottom:8px;letter-spacing:.04em}
+  .why-card p{font-size:12px;color:var(--ink-2);line-height:1.7}
+  .why-banner{margin-top:40px;text-align:center;padding:18px 32px;background:#fff;border-radius:999px;border:1px dashed var(--pink-3);max-width:780px;margin:40px auto 0;font-size:13px;color:var(--ink-2);line-height:1.6}
+
+  /* mock calendar visual */
+  .calendar-mock{width:100%;height:100%;background:linear-gradient(180deg,#fff,#fdf7fb);display:flex;align-items:center;justify-content:center;padding:14px;flex-direction:column;gap:6px}
+  .calendar-mock .cal-bar{height:6px;border-radius:999px;background:var(--pink-2);width:60%}
+  .calendar-mock .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%;margin-top:6px}
+  .calendar-mock .cal-grid span{aspect-ratio:1/1;border-radius:3px;background:#f5edf3}
+  .calendar-mock .cal-grid span.on{background:linear-gradient(135deg,#ff8db5,#c596ff)}
+
+  /* ----- PRICING ----- */
+  .pricing-sec{background:#fff;padding:90px 0}
+  .pricing-grid{display:grid;grid-template-columns:280px 1fr;gap:30px;max-width:1080px;margin:0 auto;padding:0 32px;align-items:stretch}
+  .price-trial{
+    background:linear-gradient(180deg,#fff7fb 0%,#ffe1ec 100%);
+    border-radius:20px;padding:30px 24px;text-align:center;
+    border:1px solid #ffd6e5;position:relative;overflow:hidden;
+  }
+  .price-trial .trial-pill{display:inline-block;background:#fff;color:var(--pink-5);padding:5px 18px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:14px;border:1px solid var(--pink-3)}
+  .price-trial .ttiny{font-size:10px;color:var(--ink-3);letter-spacing:.18em;margin-bottom:10px}
+  .price-trial .tprice{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--pink-5);font-weight:500;line-height:1}
+  .price-trial .tprice small{font-size:32px}
+  .price-trial .ttax{font-size:11px;color:var(--ink-3);margin:6px 0 22px}
+  .price-trial .tcta{display:block;width:100%;background:linear-gradient(135deg,#ff8db5,#ee5a93);color:#fff;font-weight:600;font-size:14px;padding:14px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(238,90,147,.5)}
+
+  .price-monthly{background:#fdfaff;border-radius:20px;padding:30px;border:1px solid var(--line)}
+  .price-monthly h3{font-size:18px;font-weight:600;text-align:center;margin-bottom:20px;letter-spacing:.05em}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .plan{background:#fff;border-radius:14px;padding:22px 16px;text-align:center;border:1px solid var(--line);position:relative}
+  .plan.popular{border-color:var(--pink-3);box-shadow:0 12px 30px -18px rgba(238,90,147,.3)}
+  .plan .pop-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ffb6cf,#ee5a93);color:#fff;font-size:10px;padding:4px 14px;border-radius:999px;font-weight:600;letter-spacing:.05em}
+  .plan h4{font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:10px}
+  .plan .pp{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;color:var(--ink);line-height:1}
+  .plan .pp small{font-size:14px;color:var(--ink-2);margin-left:2px}
+  .plan .pp-tax{font-size:10px;color:var(--ink-3);margin-top:4px}
+  .plans-note{text-align:center;font-size:11px;color:var(--ink-3);margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+
+  /* ----- FAQ ----- */
+  .faq-sec{background:linear-gradient(180deg,#fdfaff 0%,#fff 100%);padding:80px 0}
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;max-width:1000px;margin:0 auto;padding:0 32px}
+  .faq{padding:18px 4px;border-bottom:1px solid var(--line)}
+  .faq-q{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;cursor:pointer}
+  .faq-q .q-mark{color:var(--pink-5);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;font-weight:600;line-height:1;flex-shrink:0;margin-top:-2px}
+  .faq-q .q-text{flex:1;line-height:1.5}
+  .faq-q .q-toggle{color:var(--pink-4);font-size:18px;font-weight:300;flex-shrink:0}
+  .faq-a{display:none;margin-top:10px;padding-left:28px;font-size:12px;color:var(--ink-2);line-height:1.8}
+  .faq.open .faq-a{display:block}
+  .faq.open .q-toggle{transform:rotate(45deg)}
+
+  /* ----- CTA FINAL ----- */
+  .cta-final{
+    background:linear-gradient(120deg,#ffd6e5 0%,#e8d8ff 60%,#cce8e0 100%);
+    padding:60px 0;position:relative;overflow:hidden;
+  }
+  .cta-final-inner{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px;max-width:1080px;margin:0 auto;padding:0 32px}
+  .cta-final h2{font-size:38px;font-weight:600;letter-spacing:.06em;margin-bottom:8px;color:var(--ink)}
+  .cta-final .sub{font-size:13px;color:var(--ink-2);margin-bottom:24px;letter-spacing:.04em}
+  .cta-buttons{display:flex;gap:14px;flex-wrap:wrap}
+  .cta-buttons .btn{padding:14px 28px;font-size:14px}
+  .cta-photo{aspect-ratio:5/3;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -28px rgba(0,0,0,.3)}
+  .cta-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* ----- FOOTER ----- */
+  footer{background:#2b2330;color:#fff;padding:44px 0 28px;text-align:center}
+  footer .flogo{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:.05em;margin-bottom:6px}
+  footer .flogo em{font-family:"Dancing Script",cursive;color:var(--pink-3);font-style:normal}
+  footer .fsub{font-size:10px;letter-spacing:.3em;color:#9d949f;margin-bottom:24px}
+  footer .flinks{display:flex;justify-content:center;gap:24px;font-size:11px;margin-bottom:20px;color:#cdc4cd}
+  footer .copy{font-size:10px;color:#7d747f}
+
+  /* ----- SIDE FLOATING CTA ----- */
+  .side-cta{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;writing-mode:vertical-rl;}
+  .side-cta a{
+    padding:18px 12px;font-size:13px;font-weight:600;letter-spacing:.15em;
+    border-radius:14px 0 0 14px;color:#fff;
+    box-shadow:-6px 6px 18px -10px rgba(0,0,0,.25);
+    display:flex;align-items:center;gap:8px;
+  }
+  .side-cta .s-trial{background:linear-gradient(180deg,#ff8db5,#ee5a93)}
+  .side-cta .s-line{background:linear-gradient(180deg,#5fbfa6,#3fa68a)}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero-grid,.stories-grid,.pricing-grid,.faq-grid,.cta-final-inner{grid-template-columns:1fr}
+    .features,.why-grid{grid-template-columns:repeat(2,1fr)}
+    .plans{grid-template-columns:1fr}
+    .hero h1{font-size:38px}
+    .side-cta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <span class="logo-main">pilates<em>Studio</em></span>
+      <span class="logo-sub">MACHINE PILATES STUDIO</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">スタジオの特長</a>
+      <a href="#program">プログラム</a>
+      <a href="#pricing">料金プラン</a>
+      <a href="#voices">お客様の声</a>
+      <a href="#faq">よくある質問</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-line"><span class="line-icon">L</span>LINEで予約する</a>
+      <a href="#" class="btn btn-trial">体験予約する</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg">
+    <img class="blob-l" src="assets/blob4.png" alt="">
+    <img class="blob-r" src="assets/blob1.png" alt="">
+    <img class="dots" src="assets/dots.png" alt="">
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-left">
+      <h1>
+        整うカラダは、<br>
+        <span class="accent">つくれる。</span>
+      </h1>
+      <p class="lead">ただ鍛えるだけじゃない、<br>"<strong>整える</strong>"という選択。<br>マシンピラティスで、しなやかに変わるあなたへ。</p>
+
+      <div class="price-badge">
+        <span class="pb-label">初回体験</span>
+        <span class="pb-price"><small>¥</small>3,000</span>
+        <span class="pb-tax">（税込）</span>
+      </div>
+
+      <div class="scroll-tag">SCROLL</div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-photo-main">
+        <img src="assets/hero_machine.png" alt="マシンピラティス">
+        <span class="photo-tag">オンラインで身体の軸も可視化</span>
+      </div>
+
+      <div class="ba-cards">
+        <div class="ba-img" style="position:relative">
+          <img src="assets/before_after.png" alt="before" style="object-position:left">
+          <span class="ba-tag">BEFORE</span>
+        </div>
+        <span class="ba-arrow">›</span>
+        <div class="ba-img" style="position:relative">
+          <img src="assets/before_after.png" alt="after" style="object-position:right">
+          <span class="ba-tag after">AFTER</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wave-divider"></div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="sec features-sec" id="features">
+  <div class="sec-title">
+    <span class="en">our program</span>
+    <h2>マシンピラティスで、<span class="pink">しなやかに整える</span></h2>
+  </div>
+
+  <div class="features">
+    <div class="feat">
+      <div class="feat-icon"><img src="assets/icon_bodyline.png" alt=""></div>
+      <h3>姿勢改善</h3>
+      <p>猫背や歪んだ骨格を整え、<br>美しい姿勢へ。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><img src="assets/icon_core.png" alt=""></div>
+      <h3>体幹強化</h3>
+      <p>インナーマッスルを鍛え、<br>疲れにくい身体へ。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><img src="assets/icon_shoulder.png" alt=""></div>
+      <h3>肩こり・腰痛ケア</h3>
+      <p>不調の原因にアプローチし、<br>根本からケア。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><img src="assets/icon_leg.png" alt=""></div>
+      <h3>ボディライン調整</h3>
+      <p>無理なく引き締め、<br>理想のラインへ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STORIES + VOICES ===== -->
+<section class="sec stories-sec">
+  <img class="blob-bg" src="assets/blob3.png" alt="">
+  <div class="wrap">
+    <div class="stories-grid">
+      <div>
+        <h2 class="left-title">週<em>1</em>回で、カラダは変わる。</h2>
+        <p style="font-size:13px;color:var(--ink-2);max-width:380px">通うほど、自分の変化を実感できる。<br>実際に通われている方の体験談をご紹介します。</p>
+
+        <div class="story-cards">
+          <div class="story-card">
+            <div class="ba-pair">
+              <div class="ph"><img src="assets/before_after.png" alt="before"></div>
+              <div class="ph"><img src="assets/before_after.png" alt="after"></div>
+            </div>
+            <span class="age-pill">40代 / デスクワーク</span>
+            <p>姿勢が整い、<br>肩こりもラクに！</p>
+          </div>
+          <div class="story-card">
+            <div class="ba-pair">
+              <div class="ph"><img src="assets/before_after.png" alt="before"></div>
+              <div class="ph"><img src="assets/before_after.png" alt="after"></div>
+            </div>
+            <span class="age-pill">30代 / 会社員</span>
+            <p>ウエストが<br>スッキリしました！</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="voices" id="voices">
+        <h3>お客様の声</h3>
+        <div class="voice-item">
+          <div class="voice-avatar"><img src="assets/instructor_face.png" alt=""></div>
+          <div class="voice-text">
+            <strong>姿勢を意識する習慣ができました</strong>
+            日常で背筋を伸ばすようになりました。
+            <div class="voice-meta">30代 / 女性</div>
+          </div>
+        </div>
+        <div class="voice-item">
+          <div class="voice-avatar"><img src="assets/woman_stretch.png" alt=""></div>
+          <div class="voice-text">
+            <strong>体が軽くなって、毎日が楽しい！</strong>
+            朝の目覚めも良くなった気がします。
+            <div class="voice-meta">30代 / 女性</div>
+          </div>
+        </div>
+        <div class="voice-item">
+          <div class="voice-avatar"><img src="assets/lesson_scene.png" alt=""></div>
+          <div class="voice-text">
+            <strong>運動が苦手でも楽しく続けられました</strong>
+            先生が丁寧に教えてくれます。
+            <div class="voice-meta">40代 / 女性</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="sec why-sec">
+  <div class="sec-title">
+    <h2><span style="font-family:'Cormorant Garamond',serif;font-style:italic">pilates</span> <span class="script">Studio</span> が選ばれる理由</h2>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-num">01</span>
+      <div class="why-photo"><img src="assets/lesson_scene.png" alt=""></div>
+      <h4>マンツーマン or 少人数制</h4>
+      <p>一人ひとりに寄り添い、丁寧にサポートします。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">02</span>
+      <div class="why-photo"><img src="assets/instructor_face.png" alt=""></div>
+      <h4>資格保有インストラクター</h4>
+      <p>専門知識を持ったインストラクターが在籍。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">03</span>
+      <div class="why-photo"><img src="assets/studio_interior.png" alt=""></div>
+      <h4>マシン専門スタジオ</h4>
+      <p>リフォーマーをはじめとした専用マシンで効果実感。</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">04</span>
+      <div class="why-photo illus">
+        <div class="calendar-mock">
+          <div class="cal-bar"></div>
+          <div class="cal-grid">
+            <span></span><span></span><span class="on"></span><span></span><span></span><span class="on"></span><span></span>
+            <span></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <h4>確認しやすい設計</h4>
+      <p>予約から振替まで使いやすい料金プランをご用意。</p>
+    </div>
+  </div>
+
+  <div class="why-banner">
+    カラダの仕組みに基づいたプログラム設計で、無理なく・効果的に変化を実感できます。
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="sec pricing-sec" id="pricing">
+  <div class="sec-title">
+    <span class="en">price</span>
+    <h2>料金プラン</h2>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="price-trial">
+      <span class="trial-pill">初回体験</span>
+      <div class="ttiny">カウンセリング＋体験レッスン</div>
+      <div class="tprice"><small>¥</small>3,000</div>
+      <div class="ttax">（税込）</div>
+      <a href="#" class="tcta">体験予約する</a>
+    </div>
+
+    <div class="price-monthly">
+      <h3>月額プラン</h3>
+      <div class="plans">
+        <div class="plan">
+          <h4>月4回プラン</h4>
+          <div class="pp">¥15,400<small>/月</small></div>
+          <div class="pp-tax">（税込）</div>
+        </div>
+        <div class="plan popular">
+          <span class="pop-tag">人気No.1</span>
+          <h4>月8回プラン</h4>
+          <div class="pp">¥28,600<small>/月</small></div>
+          <div class="pp-tax">（税込）</div>
+        </div>
+        <div class="plan">
+          <h4>月回数無制限プラン</h4>
+          <div class="pp">¥52,800<small>/月</small></div>
+          <div class="pp-tax">（税込）</div>
+        </div>
+      </div>
+      <div class="plans-note">※すべてのプランにカウンセリング・姿勢分析付き</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec faq-sec" id="faq">
+  <div class="sec-title">
+    <span class="en">FAQ</span>
+    <h2>よくあるご質問</h2>
+  </div>
+
+  <div class="faq-grid">
+    <div class="faq open">
+      <div class="faq-q"><span class="q-mark">Q</span><span class="q-text">初心者でも大丈夫ですか？</span><span class="q-toggle">+</span></div>
+      <div class="faq-a">はい、ほとんどの方が初心者からスタートしています。丁寧にサポートいたしますので安心してご来店ください。</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q"><span class="q-mark">Q</span><span class="q-text">運動が苦手でも大丈夫ですか？</span><span class="q-toggle">+</span></div>
+      <div class="faq-a">マシンがサポートしてくれるので、運動が苦手な方でも無理なくできます。</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q"><span class="q-mark">Q</span><span class="q-text">どれくらいで効果が出ますか？</span><span class="q-toggle">+</span></div>
+      <div class="faq-a">個人差はありますが、週1回のペースで通われた方は1〜3ヶ月で変化を実感されています。</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q"><span class="q-mark">Q</span><span class="q-text">持ち物はありますか？</span><span class="q-toggle">+</span></div>
+      <div class="faq-a">動きやすい服装と靴下でお越しください。お水やタオルはご用意しております。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <div>
+      <h2>まずは体験してみる</h2>
+      <p class="sub">1回で変化を実感</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-line"><span class="line-icon">L</span>LINEで予約する</a>
+        <a href="#" class="btn btn-web">📅 Webで予約する</a>
+      </div>
+    </div>
+    <div class="cta-photo"><img src="assets/woman_stretch.png" alt=""></div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">pilates <em>Studio</em></div>
+  <div class="fsub">MACHINE PILATES STUDIO</div>
+  <div class="flinks">
+    <a href="#">スタジオ案内</a>
+    <a href="#">料金プラン</a>
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">特定商取引法</a>
+  </div>
+  <div class="copy">© 2026 pilates Studio. All rights reserved.</div>
+</footer>
+
+<aside class="side-cta">
+  <a class="s-trial" href="#">体験予約する</a>
+  <a class="s-line" href="#">LINEで予約する</a>
+</aside>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
